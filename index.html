@@ -82,15 +82,19 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: 0.05em;
             z-index: 10;
             text-decoration: none;
-            transition: color 0.3s ease;
+            line-height: 0;
         }
-        @media (min-width: 640px) { .logo-text { font-size: 1.5rem; } }
+        .logo-text img {
+            height: 38px;
+            width: auto;
+            display: block;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+            transition: filter 0.3s ease;
+        }
+        @media (min-width: 640px) { .logo-text img { height: 44px; } }
+        .navbar.scrolled .logo-text img { filter: none; }
 
         .nav-links {
             display: none;
@@ -438,8 +442,8 @@
 <body>
     <!-- ═══════════ NAVBAR ═══════════ -->
     <nav class="navbar" id="navbar">
-        <a href="index.html" class="logo-text">
-            <span class="logo-la" style="color:#F39200">La </span><span class="logo-doipasi" style="color:#8AC33E;">Doi Pași</span><span class="logo-spafy" style="color:#F39200;">Spafy</span>
+        <a href="index.html" class="logo-text" aria-label="spafy.ro">
+            <img src="images/spafy.ro_logo-removebg-preview.png" alt="spafy.ro" />
         </a>
 
         <div class="nav-links">
