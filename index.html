@@ -3,95 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>La Doi Pași Spafy</title>
-    <meta name="description" content="La Doi Pasi Spafy — Găsești exact ce-ți dorești – produse bio, carne proaspătă, patiserie și, legume și băuturi de top în Crasna, Gorj.">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <title>spafy.ro — Două povești. Aceeași promisiune.</title>
+    <meta name="description" content="Spafy — laDoiPași by SPAFY și SPAFY Materiale de Construcții. Alege povestea care te interesează.">
     <link rel="shortcut icon" type="image/x-icon" href="images/images.ico" />
 
-    <!-- Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
-
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#48B02C',
-                        'primary-dark': '#3a9023',
-                        secondary: '#63422B',
-                        'secondary-dark': '#4a3120',
-                        light: '#F9F9F9',
-                    },
-                    fontFamily: {
-                        sans: ['"Open Sans"', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "GroceryStore",
-  "name": "La Doi Pași Spafy",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Spafy",
-    "addressCountry": "RO"
-  }
-}
-</script>
-
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <style>
-        /* ── Base ── */
+        :root {
+            --bg: #0a0a0a;
+            --bg-soft: #141414;
+            --text: #ffffff;
+            --text-dim: #c9c9c9;
+            --text-muted: #9a9a9a;
+            --orange: #F5A623;
+            --orange-bright: #FFB534;
+            --green: #4CAF50;
+            --green-bright: #5BC75F;
+            --yellow: #F5C518;
+            --yellow-deep: #E5A800;
+            --overlay: rgba(0, 0, 0, 0.55);
+            --card-radius: 22px;
+            --btn-radius: 999px;
+        }
+
         *, *::before, *::after { box-sizing: border-box; }
-        html {
-            scroll-behavior: smooth;
-            overflow-x: hidden;
-            -webkit-text-size-adjust: 100%;
-        }
-        html, body {
-            width: 100%;
-            max-width: 100%;
-        }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        html, body { margin: 0; padding: 0; width: 100%; }
         body {
-            font-family: 'Open Sans', sans-serif;
-            line-height: 1.7;
-            letter-spacing: 0.02em;
-            color: #333;
+            background:
+                linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.72) 100%),
+                url('images/img1.jpg') center/cover no-repeat fixed;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Montserrat', 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             overflow-x: hidden;
-            position: relative;
         }
-        /* ── Global media / image safety ── */
-        img, video, iframe, svg {
-            max-width: 100%;
-            height: auto;
+        img { max-width: 100%; height: auto; display: block; }
+
+        .page {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 96px 18px 24px;
         }
 
-        /* ── Logo blend + fade-in ── */
-        .logo-img {
-            mix-blend-mode: multiply;
-            opacity: 0;
-            animation: logoFadeIn 1s ease-in forwards;
-        }
-        @keyframes logoFadeIn {
-            from { opacity: 0; }
-            to   { opacity: 1; }
-        }
-
-        /* ── Navbar ── */
+        /* ── Navbar (imported from ladoipasi.html) ── */
         .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 50;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             transition: background 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
         }
+        @media (min-width: 640px) { .navbar { padding: 1rem 2rem; } }
         .navbar.scrolled {
             background: rgba(255,255,255,0.97) !important;
             box-shadow: 0 2px 20px rgba(0,0,0,0.08);
@@ -99,9 +73,39 @@
         .navbar.scrolled .nav-link { color: #333 !important; }
         .navbar.scrolled .nav-link:hover { color: #48B02C !important; }
         .navbar.scrolled .hamburger span { background: #333 !important; }
+        .navbar.scrolled .logo-text { color: #333; }
+        .navbar.scrolled .logo-text .logo-doipasi { color: #8AC33E; }
+        .navbar.scrolled .logo-text .logo-la,
+        .navbar.scrolled .logo-text .logo-spafy { color: #F39200; }
 
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.05em;
+            z-index: 10;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        @media (min-width: 640px) { .logo-text { font-size: 1.5rem; } }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) { .nav-links { display: flex; } }
         .nav-link {
             position: relative;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
             transition: color 0.3s ease;
         }
         .nav-link::after {
@@ -114,13 +118,16 @@
             background: #48B02C;
             transition: width 0.3s ease, left 0.3s ease;
         }
-        .nav-link:hover::after {
-            width: 100%;
-            left: 0;
-        }
+        .nav-link:hover::after { width: 100%; left: 0; }
 
-        /* ── Hamburger ── */
-        .hamburger { cursor: pointer; display: flex; flex-direction: column; gap: 5px; z-index: 60; }
+        .hamburger {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 60;
+        }
+        @media (min-width: 768px) { .hamburger { display: none; } }
         .hamburger span {
             display: block;
             width: 26px;
@@ -133,7 +140,6 @@
         .hamburger.active span:nth-child(2) { opacity: 0; }
         .hamburger.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
-        /* ── Mobile Menu ── */
         .mobile-menu {
             position: fixed;
             inset: 0;
@@ -158,1374 +164,438 @@
         }
         .mobile-menu a:hover { color: #48B02C; }
 
-        /* ── Hero ── */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* ---- Header ---- */
+        .brand {
             text-align: center;
-            overflow: hidden;
+            margin: 6px 0 18px;
+            line-height: 0;
         }
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            background: url('images/img1.jpg') center/cover no-repeat;
-            z-index: 0;
+        .brand img {
+            display: inline-block;
+            width: clamp(220px, 52vw, 380px);
+            height: auto;
+            filter: drop-shadow(0 6px 18px rgba(0,0,0,0.5));
         }
-        .hero-bg::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.55) 100%);
-        }
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            padding: 2rem 1rem;
-        }
-        .hero-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(2.2rem, 7vw, 5rem);
-            font-weight: 700;
-            color: #fff;
-            text-shadow: 0 2px 30px rgba(0,0,0,0.4);
-            line-height: 1.15;
+
+        .headline {
+            text-align: center;
+            font-weight: 800;
+            font-size: clamp(1rem, 3.4vw, 1.6rem);
             letter-spacing: 0.04em;
-        }
-        .hero-subtitle {
-            font-family: 'Roboto Slab', serif;
-            font-size: clamp(1rem, 2.5vw, 1.4rem);
-            color: rgba(255,255,255,0.9);
-            margin-top: 1rem;
-            font-weight: 300;
-            letter-spacing: 0.08em;
-        }
-        .hero-badge {
-            display: inline-block;
-            margin-top: 2rem;
-            padding: 0.75rem 2.5rem;
-            border: 2px solid #48B02C;
-            color: #fff;
-            font-size: 1rem;
-            letter-spacing: 0.12em;
             text-transform: uppercase;
-            border-radius: 50px;
-            transition: all 0.35s ease;
-            text-decoration: none;
-            background: rgba(72, 176, 44, 0.15);
-            backdrop-filter: blur(4px);
+            margin: 4px auto 14px;
+            color: #ffffff;
         }
-        .hero-badge:hover {
-            background: #48B02C;
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(72,176,44,0.35);
-        }
-
-        /* ── Section Titles ── */
-        .section-title {
-            font-size: clamp(1.6rem, 4vw, 2.6rem);
-            font-weight: 700;
-            color: #333;
+        .sub {
             text-align: center;
-            margin-bottom: 0.5rem;
+            color: var(--text-dim);
+            font-weight: 400;
+            font-size: clamp(0.88rem, 2.4vw, 1.05rem);
+            max-width: 560px;
+            margin: 0 auto 22px;
         }
-        .section-title span { color: #48B02C; }
-        .section-divider {
-            width: 60px;
-            height: 3px;
-            background: #48B02C;
-            margin: 0 auto 2.5rem;
-            border-radius: 3px;
-        }
+        .sub .em-orange { color: var(--orange); font-weight: 600; }
+        .sub .em-green  { color: var(--green-bright); font-weight: 600; }
 
-        /* ── "Ce găsești" — entire section canvas ── */
-        /* Warm off-white with a subtle paper-like feel */
-        .gasesti-section {
-            background: #faf8f5;
-            position: relative;
-            overflow: hidden;
-        }
-        /* Hand-drawn wavy top border — organic, not corporate */
-        .gasesti-section::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: 0;
-            width: 100%;
-            height: 48px;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48'%3E%3Cpath fill='%23ffffff' d='M0,32 C180,48 360,0 540,24 C720,48 900,8 1080,28 C1260,48 1380,16 1440,32 L1440,0 L0,0 Z'/%3E%3C/svg%3E") no-repeat center top;
-            background-size: cover;
-            z-index: 1;
-        }
-
-        /* Section heading — feels hand-lettered, not corporate */
-        .gasesti-heading {
-            font-size: clamp(1.5rem, 4.5vw, 2.8rem);
-            font-weight: 800;
-            color: #3a2a1a;
-            text-align: left;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.3rem;
-        }
-        .gasesti-heading em {
-            font-style: normal;
-            color: #48B02C;
-            position: relative;
-        }
-        /* Rough underline accent — like a marker highlight */
-        .gasesti-heading em::after {
-            content: '';
-            position: absolute;
-            left: -4px;
-            right: -4px;
-            bottom: 2px;
-            height: 10px;
-            background: rgba(72,176,44,0.18);
-            border-radius: 4px 2px 5px 3px;
-            z-index: -1;
-            transform: rotate(-0.5deg);
-        }
-        .gasesti-subtitle {
-            font-size: 1rem;
-            color: #8a7a6a;
-            max-width: 380px;
-            line-height: 1.6;
-            margin-bottom: 2.5rem;
-            letter-spacing: 0.01em;
-        }
-
-        /* ── Photo — not a perfect rectangle ── */
-        .gasesti-photo {
-            position: relative;
-            /* Organic blob-ish clipping — feels alive */
-            border-radius: 42% 58% 62% 38% / 46% 40% 60% 54%;
-            overflow: hidden;
-            aspect-ratio: 4 / 3.8;
-            box-shadow:
-                0 18px 50px -12px rgba(58,42,26,0.18),
-                0 0 0 3px rgba(72,176,44,0.12);
-            transition: border-radius 0.8s ease, box-shadow 0.5s ease;
-        }
-        /* Morphs slightly on hover — living, breathing shape */
-        .gasesti-photo:hover {
-            border-radius: 50% 50% 44% 56% / 54% 46% 54% 46%;
-            box-shadow:
-                0 22px 60px -10px rgba(58,42,26,0.22),
-                0 0 0 4px rgba(72,176,44,0.2);
-        }
-        .gasesti-photo img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .gasesti-photo:hover img {
-            transform: scale(1.06);
-        }
-        /* Decorative leaf-green dot — a small designer touch */
-        .gasesti-photo::after {
-            content: '';
-            position: absolute;
-            top: 12px;
-            right: 16px;
-            width: 14px;
-            height: 14px;
-            background: #48B02C;
-            border-radius: 50%;
-            opacity: 0.7;
-            animation: dotPulse 3s ease-in-out infinite;
-        }
-        @keyframes dotPulse {
-            0%, 100% { transform: scale(1); opacity: 0.7; }
-            50% { transform: scale(1.4); opacity: 0.4; }
-        }
-
-        /* ── Feature items — NOT cards, more like annotated list ── */
-        /* Each item has a chunky icon, warm spacing, and a human feel */
-        .gasesti-item {
-            display: flex;
-            gap: 1.1rem;
-            align-items: flex-start;
-            padding: 1.25rem 1.4rem;
-            background: transparent;
-            /* Dashed border only at bottom — like a pencil line */
-            border-bottom: 1.5px dashed rgba(72,176,44,0.25);
-            transition: background 0.35s ease, transform 0.3s ease;
-            position: relative;
-        }
-        .gasesti-item:last-child {
-            border-bottom: none;
-        }
-        .gasesti-item:hover {
-            background: rgba(72,176,44,0.04);
-            transform: translateX(6px);
-        }
-        /* Icon container — organic blob shape, houses a custom SVG
-           Not a circle, not a square — a living, slightly irregular form. */
-        .gasesti-icon {
-            flex-shrink: 0;
-            width: 52px;
-            height: 48px;
-            border-radius: 38% 62% 50% 50% / 56% 44% 56% 44%;
-            background: linear-gradient(135deg, #e8f5e0 0%, #d4edcc 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
-            /* Slight tilt — imperfect on purpose */
-            transform: rotate(-3deg);
-        }
-        /* SVG icons inherit a warm green, shift on hover */
-        .gasesti-icon svg {
-            width: 24px;
-            height: 24px;
-            stroke: #3d8c28;
-            fill: none;
-            stroke-width: 1.6;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            transition: stroke 0.3s ease;
-        }
-        .gasesti-item:hover .gasesti-icon svg {
-            stroke: #2d6e1a;
-        }
-        .gasesti-item:hover .gasesti-icon {
-            transform: rotate(0deg) scale(1.1);
-            background: linear-gradient(135deg, #c9e8b8 0%, #a8d98a 100%);
-        }
-        .gasesti-item-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #3a2a1a;
-            margin-bottom: 3px;
-            letter-spacing: -0.01em;
-        }
-        .gasesti-item-desc {
-            font-size: 0.9rem;
-            color: #6b5e52;
-            line-height: 1.6;
-        }
-        /* Small green tag on hover — a warm micro-interaction */
-        .gasesti-tag {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: #48B02C;
-            background: rgba(72,176,44,0.08);
-            padding: 2px 10px;
-            border-radius: 20px;
-            margin-top: 6px;
-            opacity: 0;
-            transform: translateY(4px);
-            transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
-        }
-        .gasesti-item:hover .gasesti-tag {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ── Product Grid ── */
-        .product-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 12px;
-            background: #fff;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            transition: transform 0.35s ease, box-shadow 0.35s ease;
-        }
-        .product-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 35px rgba(0,0,0,0.14);
-        }
-        .product-card .img-wrapper {
-            overflow: hidden;
-            aspect-ratio: 4/3;
-        }
-        .product-card img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        .product-card:hover img { transform: scale(1.08); }
-        .product-card .card-body { padding: 1rem 1.2rem 1.2rem; }
-        .product-card .card-title {
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: #333;
-            margin-bottom: 0.3rem;
-        }
-        .product-card .card-price {
-            font-size: 0.95rem;
-            color: #48B02C;
-            font-weight: 600;
-        }
-
-        /* ── Image Expand — handcrafted in-place zoom ── */
-        /* Cursor tells the user "this is clickable" without being heavy-handed */
-        .product-card .img-wrapper {
-            cursor: zoom-in;
-        }
-
-        /* Backdrop: not a harsh black overlay — a soft frosted veil */
-        .img-expand-backdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 999;
-            /* Start invisible */
-            background: rgba(20, 16, 12, 0);
-            backdrop-filter: blur(0px);
-            -webkit-backdrop-filter: blur(0px);
-            pointer-events: none;
-            transition: background 0.45s ease, backdrop-filter 0.45s ease, -webkit-backdrop-filter 0.45s ease;
-        }
-        .img-expand-backdrop.active {
-            background: rgba(20, 16, 12, 0.55);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            pointer-events: all;
-            cursor: zoom-out;
-        }
-
-        /* The ghost image: cloned, absolutely positioned, animates from
-           the original rect to the center of the viewport.
-           Using `will-change` for GPU-accelerated smoothness. */
-        .img-expand-ghost {
-            position: fixed;
-            z-index: 1000;
-            border-radius: 10px;
-            box-shadow: 0 0 0 rgba(0,0,0,0);
-            will-change: top, left, width, height, border-radius, box-shadow;
-            transition:
-                top 0.5s cubic-bezier(0.32, 0.72, 0, 1),
-                left 0.5s cubic-bezier(0.32, 0.72, 0, 1),
-                width 0.5s cubic-bezier(0.32, 0.72, 0, 1),
-                height 0.5s cubic-bezier(0.32, 0.72, 0, 1),
-                border-radius 0.4s ease,
-                box-shadow 0.5s ease;
-            object-fit: cover;
-            cursor: zoom-out;
-            pointer-events: all;
-        }
-        .img-expand-ghost.expanded {
-            border-radius: 14px;
-            box-shadow:
-                0 30px 80px -15px rgba(0,0,0,0.4),
-                0 0 0 1px rgba(255,255,255,0.08);
-        }
-
-        /* While expanded, dim the source card slightly so user sees the "lift" */
-        .product-card.is-expanding .img-wrapper img {
-            opacity: 0;
-            transition: opacity 0.15s ease;
-        }
-
-        /* Subtle hint label — fades in after expand */
-        .img-expand-hint {
-            position: fixed;
-            z-index: 1001;
-            bottom: 28px;
-            left: 50%;
-            transform: translateX(-50%) translateY(8px);
-            font-family: 'Open Sans', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.7);
-            background: rgba(0,0,0,0.25);
-            padding: 6px 18px;
-            border-radius: 40px;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.4s ease 0.35s, transform 0.4s ease 0.35s;
-        }
-        .img-expand-hint.visible {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* ═══ PROGRAM SECTION — organic, warm, matching gasesti ═══ */
-        /* Same warm canvas as "Ce găsești la noi" for visual continuity */
-        .program-section {
-            background: #faf8f5;
-            position: relative;
-            overflow: hidden;
-        }
-        /* Wavy top edge — same organic divider used in gasesti */
-        .program-section::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: 0;
-            width: 100%;
-            height: 48px;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48'%3E%3Cpath fill='%23ffffff' d='M0,32 C180,48 360,0 540,24 C720,48 900,8 1080,28 C1260,48 1380,16 1440,32 L1440,0 L0,0 Z'/%3E%3C/svg%3E") no-repeat center top;
-            background-size: cover;
-            z-index: 1;
-        }
-
-        /* Reusing the gasesti heading style for consistency */
-        .program-heading {
-            font-size: clamp(1.5rem, 4.5vw, 2.8rem);
-            font-weight: 800;
-            color: #3a2a1a;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.3rem;
-        }
-        .program-heading em {
-            font-style: normal;
-            color: #48B02C;
-            position: relative;
-        }
-        .program-heading em::after {
-            content: '';
-            position: absolute;
-            left: -4px;
-            right: -4px;
-            bottom: 2px;
-            height: 10px;
-            background: rgba(72,176,44,0.18);
-            border-radius: 4px 2px 5px 3px;
-            z-index: -1;
-            transform: rotate(-0.5deg);
-        }
-        .program-subtitle {
-            font-size: 1rem;
-            color: #8a7a6a;
-            max-width: 400px;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            letter-spacing: 0.01em;
-        }
-
-        /* Photo blob — reusing the organic shape from gasesti */
-        .program-photo {
-            position: relative;
-            border-radius: 58% 42% 44% 56% / 50% 56% 44% 50%;
-            overflow: hidden;
-            aspect-ratio: 3 / 3.5;
-            max-width: 340px;
-            width: 100%;
-            box-shadow:
-                0 18px 50px -12px rgba(58,42,26,0.18),
-                0 0 0 3px rgba(72,176,44,0.12);
-            transition: border-radius 0.8s ease, box-shadow 0.5s ease;
-        }
-        .program-photo:hover {
-            border-radius: 46% 54% 52% 48% / 44% 50% 50% 56%;
-            box-shadow:
-                0 22px 60px -10px rgba(58,42,26,0.22),
-                0 0 0 4px rgba(72,176,44,0.2);
-        }
-        .program-photo img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        .program-photo:hover img {
-            transform: scale(1.05);
-        }
-        /* Decorative green dot — same as gasesti photo */
-        .program-photo::after {
-            content: '';
-            position: absolute;
-            bottom: 14px;
-            left: 18px;
-            width: 12px;
-            height: 12px;
-            background: #48B02C;
-            border-radius: 50%;
-            opacity: 0.7;
-            animation: dotPulse 3s ease-in-out infinite;
-        }
-
-        /* Schedule items — flowing annotated list like gasesti-items */
-        .schedule-item {
-            display: flex;
-            gap: 1.1rem;
-            align-items: flex-start;
-            padding: 1.25rem 1.4rem;
-            background: transparent;
-            border-bottom: 1.5px dashed rgba(72,176,44,0.25);
-            transition: background 0.35s ease, transform 0.3s ease;
-            position: relative;
-        }
-        .schedule-item:last-child {
-            border-bottom: none;
-        }
-        .schedule-item:hover {
-            background: rgba(72,176,44,0.04);
-            transform: translateX(6px);
-        }
-        /* Icon container — organic blob matching gasesti icons,
-           houses a hand-drawn SVG instead of emoji */
-        .schedule-icon {
-            flex-shrink: 0;
-            width: 52px;
-            height: 48px;
-            border-radius: 38% 62% 50% 50% / 56% 44% 56% 44%;
-            background: linear-gradient(135deg, #e8f5e0 0%, #d4edcc 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
-            transform: rotate(-3deg);
-        }
-        .schedule-icon svg {
-            width: 24px;
-            height: 24px;
-            stroke: #3d8c28;
-            fill: none;
-            stroke-width: 1.6;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            transition: stroke 0.3s ease;
-        }
-        .schedule-item:hover .schedule-icon svg {
-            stroke: #2d6e1a;
-        }
-        .schedule-item:hover .schedule-icon {
-            transform: rotate(0deg) scale(1.1);
-            background: linear-gradient(135deg, #c9e8b8 0%, #a8d98a 100%);
-        }
-        .schedule-day {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: #3a2a1a;
-            margin-bottom: 2px;
-            letter-spacing: -0.01em;
-        }
-        .schedule-detail {
-            font-size: 0.85rem;
-            color: #8a7a6a;
-            line-height: 1.5;
-        }
-        /* Time badge — a soft pill that stands out */
-        .schedule-time {
-            display: inline-block;
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #48B02C;
-            background: rgba(72,176,44,0.08);
-            padding: 4px 14px;
-            border-radius: 24px;
-            margin-top: 4px;
-            letter-spacing: 0.02em;
-            transition: background 0.3s ease, transform 0.3s ease;
-        }
-        .schedule-item:hover .schedule-time {
-            background: rgba(72,176,44,0.14);
-            transform: scale(1.03);
-        }
-        /* Small footnote */
-        .program-note {
-            font-size: 0.85rem;
-            color: #a89a8c;
-            margin-top: 1.5rem;
-            padding-left: 1.4rem;
-            border-left: 2px solid rgba(72,176,44,0.2);
-            font-style: italic;
-        }
-
-        /* Responsive grid for the program section */
-        .program-grid {
+        /* ---- Cards layout ---- */
+        .cards {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 2.5rem;
-            align-items: center;
+            gap: 22px;
+            margin-top: 6px;
         }
-        @media (min-width: 860px) {
-            .program-grid {
-                grid-template-columns: 0.8fr 1.2fr;
-                gap: 4rem;
-            }
-        }
-        @media (max-width: 859px) {
-            .program-photo {
-                max-width: 260px;
-                margin: 0 auto;
-            }
+        @media (min-width: 900px) {
+            .cards { grid-template-columns: 1fr 1fr; gap: 26px; }
         }
 
-        /* ═══ FOOTER / CONTACT — warm dark, organic, human ═══ */
-        /* Deep warm gradient instead of flat brown — feels more alive */
-        .site-footer {
-            background: linear-gradient(175deg, #3b2518 0%, #2d1b10 60%, #241409 100%);
+        .card {
             position: relative;
+            border-radius: var(--card-radius);
             overflow: hidden;
+            isolation: isolate;
+            min-height: 540px;
+            display: flex;
+            flex-direction: column;
+            background: #111;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: transform 0.45s cubic-bezier(.2,.7,.2,1), box-shadow 0.45s ease, border-color 0.4s ease;
         }
-        /* Wavy top separator — organic transition from content */
-        .site-footer::before {
-            content: '';
+        .card::before {
+            content: "";
             position: absolute;
-            top: -2px;
-            left: 0;
-            width: 100%;
-            height: 48px;
-            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48'%3E%3Cpath fill='%23faf8f5' d='M0,32 C180,48 360,0 540,24 C720,48 900,8 1080,28 C1260,48 1380,16 1440,32 L1440,0 L0,0 Z'/%3E%3C/svg%3E") no-repeat center top;
-            background-size: cover;
+            inset: 0;
+            background: var(--bg-image) center/cover no-repeat;
+            z-index: 0;
+            transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
+        }
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.78) 100%);
             z-index: 1;
         }
-        /* Decorative large soft circle — designer touch */
-        .site-footer::after {
-            content: '';
-            position: absolute;
-            top: -80px;
-            right: -60px;
-            width: 260px;
-            height: 260px;
-            background: radial-gradient(circle, rgba(72,176,44,0.06) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
+        .card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); box-shadow: 0 24px 50px -20px rgba(0,0,0,0.7); }
+        .card:hover::before { transform: scale(1.04); }
+
+        .card--ladoi {
+            --bg-image: url('images/img1.jpg');
+        }
+        .card--spafy {
+            --bg-image: url('images/depozit.jpeg');
         }
 
-        /* Footer heading style */
-        .footer-heading {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #48B02C;
-            letter-spacing: 0.02em;
-            margin-bottom: 1.2rem;
+        .card-inner {
             position: relative;
-            padding-bottom: 0.6rem;
-        }
-        /* Subtle dashed underline — like gasesti items */
-        .footer-heading::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 32px;
-            height: 2px;
-            background: rgba(72,176,44,0.4);
-            border-radius: 2px;
+            z-index: 2;
+            padding: 22px 22px 22px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            gap: 16px;
+            flex: 1;
         }
 
-        /* Contact items — flowing, warm, with organic icons */
-        .footer-contact-item {
+        /* ---- Card logo blocks (transparent PNGs) ---- */
+        .ladoi-logo,
+        .spafy-badge {
+            margin-bottom: 4px;
+            align-self: flex-start;
+        }
+        .ladoi-logo img,
+        .spafy-badge img {
+            display: block;
+            height: auto;
+            filter: drop-shadow(0 6px 16px rgba(0,0,0,0.55));
+        }
+        .ladoi-logo img { width: clamp(170px, 44vw, 230px); }
+        .spafy-badge img { width: clamp(140px, 36vw, 185px); }
+
+        /* ---- Card headlines ---- */
+        .card-title {
+            font-weight: 900;
+            font-size: clamp(1.4rem, 4.4vw, 1.95rem);
+            line-height: 1.05;
+            letter-spacing: 0.01em;
+            text-transform: uppercase;
+            margin: 4px 0 6px;
+        }
+        .card-title .accent-green  { color: var(--green-bright); display: block; }
+        .card-title .accent-yellow { color: var(--yellow); display: block; }
+
+        .divider {
+            height: 3px;
+            width: 60px;
+            border-radius: 3px;
+            margin: 4px 0 10px;
+        }
+        .divider--green  { background: var(--green-bright); }
+        .divider--yellow { background: var(--yellow); }
+
+        /* ---- Bullet list ---- */
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 6px 0 12px;
             display: flex;
-            gap: 1rem;
-            align-items: flex-start;
-            padding: 0.7rem 0;
-            transition: transform 0.3s ease;
+            flex-direction: column;
+            gap: 12px;
         }
-        .footer-contact-item:hover {
-            transform: translateX(4px);
-        }
-        .footer-contact-icon {
-            flex-shrink: 0;
-            width: 40px;
-            height: 38px;
-            border-radius: 38% 62% 50% 50% / 56% 44% 56% 44%;
-            background: rgba(72,176,44,0.12);
+        .features li {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
-            transform: rotate(-3deg);
+            gap: 12px;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
         }
-        .footer-contact-item:hover .footer-contact-icon {
-            transform: rotate(0deg) scale(1.08);
-            background: rgba(72,176,44,0.2);
-        }
-        .footer-contact-label {
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: rgba(255,255,255,0.35);
-            margin-bottom: 2px;
-        }
-
-        .footer-link {
-            color: rgba(255,255,255,0.75);
-            transition: color 0.3s ease, transform 0.2s ease;
-            text-decoration: none;
-            font-size: 0.92rem;
-        }
-        .footer-link:hover {
-            color: #8AC33E;
-        }
-
-        /* Quick links — clean with dashed separators */
-        .footer-quick-link {
-            display: block;
-            color: rgba(255,255,255,0.65);
-            text-decoration: none;
-            font-size: 0.9rem;
-            padding: 0.45rem 0;
-            border-bottom: 1px dashed rgba(255,255,255,0.08);
-            transition: color 0.3s ease, padding-left 0.3s ease;
-        }
-        .footer-quick-link:last-child {
-            border-bottom: none;
-        }
-        .footer-quick-link:hover {
-            color: #8AC33E;
-            padding-left: 6px;
-        }
-
-        /* Social button — organic shape, not a perfect pill */
-        .social-btn {
+        .feat-icon {
+            flex-shrink: 0;
+            width: 38px; height: 38px;
             display: inline-flex;
             align-items: center;
-            gap: 0.7rem;
-            background: rgba(255,255,255,0.06);
-            border: 1.5px solid rgba(255,255,255,0.1);
-            padding: 0.65rem 1.4rem;
-            border-radius: 38% 62% 55% 45% / 55% 45% 55% 45%;
-            color: rgba(255,255,255,0.85);
-            text-decoration: none;
-            font-size: 0.88rem;
-            font-weight: 600;
-            transition: background 0.35s ease, border-color 0.35s ease, border-radius 0.5s ease, transform 0.3s ease;
+            justify-content: center;
+            border-radius: 999px;
+            background: var(--green);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.35);
         }
-        .social-btn:hover {
-            background: rgba(72,176,44,0.15);
-            border-color: rgba(72,176,44,0.3);
-            border-radius: 50% 50% 44% 56% / 50% 50% 50% 50%;
-            transform: translateY(-2px);
+        .feat-icon--sq {
+            border-radius: 10px;
+            background: linear-gradient(180deg, #F5C518 0%, #E5A800 100%);
+            color: #1a1a1a;
         }
-        .social-btn svg {
-            transition: transform 0.3s ease;
-        }
-        .social-btn:hover svg {
-            transform: scale(1.12);
-        }
+        .feat-icon svg { width: 19px; height: 19px; }
 
-        /* Footer brand name */
-        .footer-brand {
-            font-size: clamp(1.3rem, 3vw, 1.6rem);
-            font-weight: 800;
-            color: #fff;
-            letter-spacing: -0.01em;
-            margin-bottom: 0.8rem;
-        }
-        .footer-brand-desc {
-            font-size: 0.88rem;
-            color: rgba(255,255,255,0.5);
-            line-height: 1.7;
-            max-width: 300px;
-        }
-
-        /* Footer grid */
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2.5rem;
-        }
-        @media (min-width: 768px) {
-            .footer-grid {
-                grid-template-columns: 1.2fr 1fr 0.8fr;
-                gap: 3rem;
-            }
-        }
-
-        /* Bottom bar */
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.06);
-            padding: 1.2rem 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
+        /* ---- CTA buttons ---- */
+        .cta-wrap { margin-top: auto; }
+        .cta {
+            display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            font-size: 0.78rem;
-            color: rgba(255,255,255,0.35);
-        }
-
-        /* ── Mobile responsive fixes ── */
-        @media (max-width: 640px) {
-            .hero-badge {
-                padding: 0.6rem 1.8rem;
-                font-size: 0.85rem;
-            }
-        }
-
-        /* ── Bullet list styling ── */
-        .about-list li {
-            position: relative;
-            padding-left: 1.4rem;
-            margin-bottom: 0.4rem;
-        }
-        .about-list li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.6em;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #48B02C;
-        }
-
-        /* ── Scroll-to-top ── */
-        .scroll-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 48px;
-            height: 48px;
-            background: #48B02C;
-            color: #fff;
+            justify-content: space-between;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: var(--btn-radius);
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.01em;
+            text-decoration: none;
             border: none;
-            border-radius: 50%;
             cursor: pointer;
-            display: flex;
+            transition: transform 0.2s ease, filter 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 10px 22px -10px rgba(0,0,0,0.6);
+        }
+        .cta-arrow {
+            width: 28px; height: 28px;
+            border-radius: 999px;
+            background: rgba(0,0,0,0.18);
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.35s ease;
-            box-shadow: 0 4px 15px rgba(72,176,44,0.35);
-            z-index: 40;
+            transition: transform 0.25s ease, background 0.25s ease;
         }
-        .scroll-top.visible { opacity: 1; visibility: visible; }
-        .scroll-top:hover { background: #3a9023; transform: translateY(-3px); }
+        .cta-arrow svg { width: 14px; height: 14px; }
+        .cta:hover { filter: brightness(1.05); transform: translateY(-2px); }
+        .cta:hover .cta-arrow { transform: translateX(4px); background: rgba(0,0,0,0.28); }
+        .cta:active { transform: translateY(0); }
 
-        /* ── Image fallback ── */
-        img { background-color: #e5e7eb; }
-
-        /* ── AOS overflow containment ── */
-        /* Prevent AOS fade-left/fade-right from causing horizontal overflow.
-           Use clip instead of hidden so vertical content isn't clipped on mobile. */
-        section, footer {
-            overflow-x: clip;
+        .cta--green {
+            background: linear-gradient(180deg, #5BC75F 0%, #3E9F44 100%);
+            color: #ffffff;
+        }
+        .cta--yellow {
+            background: linear-gradient(180deg, #F5C518 0%, #E5A800 100%);
+            color: #1a1a1a;
         }
 
-        /* ── Mobile fixes — images must be visible and scaling naturally ── */
-        @media (max-width: 859px) {
-            /* Blob photos need a max-width so they don't overflow on small screens */
-            .gasesti-photo {
-                max-width: 320px;
-                width: 100%;
-                margin: 0 auto;
-            }
-            /* Product cards: ensure images fill their container on single-column */
-            .product-card .img-wrapper {
-                aspect-ratio: 4/3;
-                width: 100%;
-            }
-            .product-card .img-wrapper img {
-                width: 100%;
-                height: 100%;
-                display: block;
-            }
+        /* ---- Footer ---- */
+        .foot {
+            margin-top: 26px;
+            background: var(--bg-soft);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-dim);
+            font-size: 0.92rem;
+        }
+        .foot-s {
+            flex-shrink: 0;
+            width: 40px; height: 40px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #E8B23E 0%, #B8841F 100%);
+            color: #1a1a1a;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 -2px 4px rgba(0,0,0,0.2);
+        }
+        .foot-text { flex: 1; line-height: 1.4; }
+        .foot-heart {
+            color: var(--orange);
+            opacity: 0.85;
+            transition: transform 0.4s ease, opacity 0.3s ease;
+        }
+        .foot-heart:hover { transform: scale(1.15); opacity: 1; }
+        .foot-heart svg { width: 22px; height: 22px; }
+
+        /* ---- Reveal animation ---- */
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .reveal { animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
+        .reveal.d1 { animation-delay: 0.05s; }
+        .reveal.d2 { animation-delay: 0.15s; }
+        .reveal.d3 { animation-delay: 0.25s; }
+        .reveal.d4 { animation-delay: 0.35s; }
+        .reveal.d5 { animation-delay: 0.45s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { animation: none; }
+            .card, .cta, .card::before { transition: none !important; }
         }
 
-        /* ── Grid/flex children min-width fix ── */
-        .grid > * {
-            min-width: 0;
+        /* ---- Larger screens tuning ---- */
+        @media (min-width: 900px) {
+            .page { padding: 44px 28px 32px; }
+            .card { min-height: 620px; }
+            .card-inner { padding: 28px 28px 28px; }
+            .features li { font-size: 1rem; }
+        }
+        @media (min-width: 1200px) {
+            .card { min-height: 660px; }
         }
     </style>
 </head>
-<body class="bg-white">
-
+<body>
     <!-- ═══════════ NAVBAR ═══════════ -->
-    <nav class="navbar fixed top-0 left-0 w-full z-50 px-4 sm:px-8 py-4 flex items-center justify-between" id="navbar">
-        <a href="#acasa" class="logo-text flex items-center gap-2 text-xl sm:text-2xl font-bold text-white tracking-wider z-10 transition-colors duration-300" style="text-decoration:none;">
-            <span style="color:#F39200">La </span><span style="color:#8AC33E;">Doi Pași</span><span style="color:#F39200;">Spafy</span>
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo-text">
+            <span class="logo-la" style="color:#F39200">La </span><span class="logo-doipasi" style="color:#8AC33E;">Doi Pași</span><span class="logo-spafy" style="color:#F39200;">Spafy</span>
         </a>
 
-        <!-- Desktop Links -->
-        <div class="hidden md:flex items-center gap-8">
-            <a href="#acasa" class="nav-link text-white font-semibold text-sm tracking-widest uppercase">Acasă</a>
-            <a href="despre.html" class="nav-link text-white font-semibold text-sm tracking-widest uppercase">Despre Companie</a>
-            <a href="#contact" class="nav-link text-white font-semibold text-sm tracking-widest uppercase">Contact</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Acasă</a>
+            <a href="despre.html" class="nav-link">Despre Companie</a>
+            <a href="ladoipasi.html#contact" class="nav-link">Contact</a>
         </div>
 
-        <!-- Hamburger (mobile) -->
-        <div class="hamburger md:hidden" id="hamburger" aria-label="Meniu mobil">
-            <span></span>
-            <span></span>
-            <span></span>
+        <div class="hamburger" id="hamburger" aria-label="Meniu mobil">
+            <span></span><span></span><span></span>
         </div>
     </nav>
 
-    <!-- Mobile Menu Overlay -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="#acasa" class="mobile-link">Acasă</a>
+        <a href="index.html" class="mobile-link">Acasă</a>
         <a href="despre.html" class="mobile-link">Despre Companie</a>
-        <a href="#raioane" class="mobile-link">Raioane</a>
-        <a href="#program" class="mobile-link">Program</a>
-        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="ladoipasi.html#raioane" class="mobile-link">Raioane</a>
+        <a href="ladoipasi.html#program" class="mobile-link">Program</a>
+        <a href="ladoipasi.html#contact" class="mobile-link">Contact</a>
     </div>
 
+    <main class="page">
+        <h1 class="brand reveal d1">
+            <img src="images/spafy.ro_logo-removebg-preview.png" alt="spafy.ro" />
+        </h1>
 
-    <!-- ═══════════ HERO ═══════════ -->
-    <section class="hero" id="acasa">
-        <div class="hero-bg" role="img" aria-label="Imagine supermarket La Doi Pași Spafy"></div>
-        <div class="hero-content">
-            <p class="hero-subtitle" data-aos="fade-down" data-aos-delay="100">Bine ați venit la</p>
-            <h1 class="hero-title" data-aos="zoom-in" data-aos-delay="300"> <span style="color:#F39200">La</span> <span style="color:#8AC33E;"> Doi Pași </span> <br><span class="text-primary" style="color: #F39200;">Spafy</span></h1>
-            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="500" style="margin-top:0.5rem;">Mai mult decât un supermarket — un loc aproape de tine, unde găsești zilnic produse proaspete, atent alese pentru tine și familia ta.
-            De la carne proaspătă și legume de sezon, până la produse de bază și specialități, totul este gândit să-ți ofere calitate, rapid și fără compromisuri.
-            Suntem aici, în Crasna, pentru tine. Zi de zi.
-            Descoperă diferența.</p>
-            <a href="despre.html" class="hero-badge" data-aos="fade-up" data-aos-delay="700">Descoperă povestea noastră</a>
-        </div>
-    </section>
+        <h2 class="headline reveal d2">Două povești. Aceeași promisiune.</h2>
 
+        <p class="sub reveal d3">
+            Alege povestea care te interesează și descoperă cum construim, zi de zi,
+            <span class="em-orange">încredere</span> și <span class="em-green">valoare</span>.
+        </p>
 
-    <!-- ═══════════ CE GĂSEȘTI LA NOI ═══════════ -->
-    <section class="gasesti-section" style="padding: 5rem 0 4rem;">
-        <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
+        <section class="cards">
+            <!-- Card 1 — laDoiPași -->
+            <article class="card card--ladoi reveal d4">
+                <div class="card-inner">
+                    <div class="ladoi-logo">
+                        <img src="images/ladoipasispafy_logo-removebg-preview.png" alt="laDoiPași Spafy — Găsești exact ce-ți dorești" />
+                    </div>
 
-            <!-- Two-column layout: asymmetric on purpose -->
-            <div style="display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start;" class="gasesti-grid">
+                    <h3 class="card-title">
+                        Lider în comerțul
+                        <span class="accent-green">de proximitate</span>
+                    </h3>
+                    <div class="divider divider--green"></div>
 
-                <!-- Left: text + items -->
-                <div data-aos="fade-up" data-aos-duration="800">
-                    <h2 class="gasesti-heading">
-                        Ce găsești<br><em>la noi?</em>
-                    </h2>
-                    <p class="gasesti-subtitle">
-                        Nu suntem doar un magazin. Suntem vecinul tău care știe ce-ți place.
-                    </p>
+                    <ul class="features">
+                        <li>
+                            <span class="feat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.5l2.4 12.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.5l1.6-7.3H6"/></svg>
+                            </span>
+                            Produse pentru casă și grădină
+                        </li>
+                        <li>
+                            <span class="feat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                            </span>
+                            Aproape de tine, în cartierul tău
+                        </li>
+                        <li>
+                            <span class="feat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </span>
+                            Prețuri bune, în fiecare zi
+                        </li>
+                    </ul>
 
-                    <!-- Items — each one a small story -->
-                    <div>
-                        <div class="gasesti-item" data-aos="fade-up" data-aos-delay="100">
-                            <!-- Icon: hand-drawn leaf pair — organic curves, not geometric.
-                                 Two leaves growing from a shared stem, slightly different sizes
-                                 to avoid clip-art symmetry. Represents quality & natural origin. -->
-                            <div class="gasesti-icon">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M12 20 C12 20 12 12 12 8" />
-                                    <path d="M12 14 C8 14 5 11 5 7 C9 7 12 10 12 14" />
-                                    <path d="M12 10 C15.5 9 18 6.5 18 3 C14 3.5 12 6.5 12 10" />
-                                    <circle cx="12" cy="20" r="0.8" fill="#3d8c28" stroke="none" />
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="gasesti-item-title">Produse alese, nu doar puse pe raft</div>
-                                <div class="gasesti-item-desc">
-                                    Verificăm și alegem personal fiecare produs bio. Dacă noi nu l-am mânca, nu ajunge la tine.
-                                </div>
-                                <span class="gasesti-tag">calitate reală</span>
-                            </div>
-                        </div>
-
-                        <div class="gasesti-item" data-aos="fade-up" data-aos-delay="200">
-                            <!-- Icon: wheat stalk — a single stem with grain pairs angling off.
-                                 Not a bread loaf (too literal). The wheat implies "from field
-                                 to shelf", freshness, daily rhythm. Drawn loose, not precise. -->
-                            <div class="gasesti-icon">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M12 21 L12 7" />
-                                    <path d="M12 15 C9.5 13 9 10 10.5 8" />
-                                    <path d="M12 15 C14.5 13 15 10 13.5 8" />
-                                    <path d="M12 11 C10 9.5 9.8 7 11 5.5" />
-                                    <path d="M12 11 C14 9.5 14.2 7 13 5.5" />
-                                    <path d="M12 7.5 C11 6 11 4.5 12 3" />
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="gasesti-item-title">Pâine caldă și carne tăiată azi</div>
-                                <div class="gasesti-item-desc">
-                                    În fiecare dimineață, rafturile se umplu cu pâine aburindă și carne proaspătă de la producători din zonă.
-                                </div>
-                                <span class="gasesti-tag">prospețime zilnică</span>
-                            </div>
-                        </div>
-
-                        <div class="gasesti-item" data-aos="fade-up" data-aos-delay="300">
-                            <!-- Icon: steaming cup — drawn with just a few strokes.
-                                 The cup is slightly tapered (not a rectangle), and the steam
-                                 uses organic S-curves. Represents warmth, conversation, home. -->
-                            <div class="gasesti-icon">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M6 10 L7.2 19 C7.4 20.2 8.4 21 9.6 21 L14.4 21 C15.6 21 16.6 20.2 16.8 19 L18 10" />
-                                    <path d="M18 12 C19.5 12 21 13 21 14.5 C21 16 19.5 17 18 17" />
-                                    <path d="M9.5 7 C9.5 5.5 10.5 4.5 10.5 3" />
-                                    <path d="M14.5 7 C14.5 5.5 13.5 4.5 13.5 3" />
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="gasesti-item-title">O vorbă bună și o cafea pe drum</div>
-                                <div class="gasesti-item-desc">
-                                    La noi nu ești doar un client. Intri, stai de vorbă, iei o cafea bună și pleci cu zâmbetul pe buze.
-                                </div>
-                                <span class="gasesti-tag">ca acasă</span>
-                            </div>
-                        </div>
+                    <div class="cta-wrap">
+                        <a href="ladoipasi.html" class="cta cta--green" aria-label="Descoperă povestea laDoiPași">
+                            <span>Descoperă povestea</span>
+                            <span class="cta-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+                            </span>
+                        </a>
                     </div>
                 </div>
+            </article>
 
-                <!-- Right: photo with organic shape -->
-                <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="900" style="display: flex; justify-content: center;">
-                    <div class="gasesti-photo">
-                        <img src="images/img3.jpg" alt="Produse La Doi Pași Spafy" loading="lazy">
+            <!-- Card 2 — SPAFY Materiale de Construcții -->
+            <article class="card card--spafy reveal d5">
+                <div class="card-inner">
+                    <div class="spafy-badge">
+                        <img src="images/depozitspafy_logo-removebg-preview.png" alt="SPAFY Materiale de Construcții 1996" />
+                    </div>
+
+                    <h3 class="card-title">
+                        SPAFY
+                        <span class="accent-yellow">Materiale</span>
+                        <span class="accent-yellow">de construcții</span>
+                    </h3>
+                    <div class="divider divider--yellow"></div>
+
+                    <ul class="features">
+                        <li>
+                            <span class="feat-icon feat-icon--sq" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="4"/><rect x="3" y="13" width="18" height="4"/><line x1="9" y1="7" x2="9" y2="11"/><line x1="15" y1="7" x2="15" y2="11"/><line x1="6" y1="13" x2="6" y2="17"/><line x1="12" y1="13" x2="12" y2="17"/><line x1="18" y1="13" x2="18" y2="17"/></svg>
+                            </span>
+                            Materiale de calitate pentru orice proiect
+                        </li>
+                        <li>
+                            <span class="feat-icon feat-icon--sq" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18"/><path d="M5 14a7 7 0 0 1 14 0"/><path d="M11 4h2v3h-2z"/><path d="M3 18h18"/></svg>
+                            </span>
+                            Experiență și consultanță de la specialiști
+                        </li>
+                        <li>
+                            <span class="feat-icon feat-icon--sq" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h13v8H1z"/><path d="M14 10h5l3 3v2h-8z"/><circle cx="5.5" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/></svg>
+                            </span>
+                            Soluții complete pentru construcții
+                        </li>
+                    </ul>
+
+                    <div class="cta-wrap">
+                        <a href="ladoipasi.html" class="cta cta--yellow" aria-label="Descoperă povestea SPAFY Materiale de Construcții">
+                            <span>Descoperă povestea</span>
+                            <span class="cta-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+                            </span>
+                        </a>
                     </div>
                 </div>
+            </article>
+        </section>
 
-            </div>
-        </div>
-    </section>
+        <footer class="foot reveal d5">
+            <span class="foot-s" aria-hidden="true">S.</span>
+            <span class="foot-text">Indiferent de alegere, rămânem alături de tine, în orice proiect.</span>
+            <span class="foot-heart" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.35-9.5-9.13C.77 8.45 2.5 4.5 6.2 4.5c2 0 3.4 1.1 4.3 2.6.9-1.5 2.3-2.6 4.3-2.6 3.7 0 5.43 3.95 3.7 7.37C19 16.65 12 21 12 21z"/></svg>
+            </span>
+        </footer>
+    </main>
 
-    <!-- Responsive grid for the gasesti section -->
-    <style>
-        @media (min-width: 860px) {
-            .gasesti-grid {
-                grid-template-columns: 1.15fr 0.85fr !important;
-                gap: 4rem !important;
-                align-items: center !important;
-            }
-        }
-    </style>
-
-
-    <!-- ═══════════ RAIOANE POPULARE ═══════════ -->
-    <section id="raioane" class="gasesti-section" style="padding: 5rem 0 4rem;">
-        <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
-            <h2 class="gasesti-heading" data-aos="fade-up">Raioane <em>populare</em></h2>
-            <p class="gasesti-subtitle" data-aos="fade-up" data-aos-delay="100">Explorează cele mai căutate raioane din magazinul nostru.</p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" style="margin-top: 1rem;">
-                <!-- Row 1 -->
-                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="img-wrapper">
-                        <img src="images/prajituri.jpg" alt="Prăjituri Cofetărie" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <p class="card-title">Prăjituri Cofetărie</p>
-                        <p class="card-price">de la 7.5 RON</p>
-                    </div>
-                </div>
-                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="img-wrapper">
-                        <img src="images/bauturi.jpg" alt="Băuturi Speciale" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <p class="card-title">Băuturi Speciale</p>
-                        <p class="card-price">de la 4.5 RON</p>
-                    </div>
-                </div>
-                <div class="product-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="img-wrapper">
-                        <img src="images/paine.jpg" alt="Pâine Proaspătă" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <p class="card-title">Pâine Proaspătă</p>
-                        <p class="card-price">de la 1.6 RON</p>
-                    </div>
-                </div>
-                <div class="product-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="img-wrapper">
-                        <img src="images/carne.png" alt="Carne Proaspătă" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <p class="card-title">Carne Proaspătă</p>
-                        <p class="card-price">Prețuri variabile</p>
-                    </div>
-                </div>
-
-                <!-- Row 2 -->
-                <div class="product-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="img-wrapper">
-                        <img src="images/spirtoase.jpg" alt="Vinuri și Băuturi Spirtoase" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <p class="card-title">Vinuri și Spirtoase</p>
-                        <p class="card-price">de la 11 RON</p>
-                    </div>
-                </div>
-                <div class="product-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="img-wrapper">
-                        <img src="images/snacks.jpg" alt="Snacks" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <p class="card-title">Snacks</p>
-                        <p class="card-price">de la 2 RON</p>
-                    </div>
-                </div>
-                <div class="product-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="img-wrapper">
-                        <img src="images/coffee.png" alt="Coffee To Go" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <p class="card-title">Coffee To Go</p>
-                        <p class="card-price">de la 3 RON</p>
-                    </div>
-                </div>
-                <div class="product-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="img-wrapper">
-                        <img src="images/inghetata.png" alt="Înghețată" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <p class="card-title">Înghețată</p>
-                        <p class="card-price">de la 2 RON</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- ═══════════ PROGRAM — organic, warm, handcrafted ═══════════ -->
-    <!-- Same visual language as "Ce găsești la noi": blob photo, dashed items, warm tones -->
-    <section id="program" class="program-section" style="padding: 5rem 0 4rem;">
-        <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
-
-            <div class="program-grid">
-                <!-- Left: organic blob photo -->
-                <div data-aos="fade-up" data-aos-delay="100" data-aos-duration="900" style="display: flex; justify-content: center;">
-                    <div class="program-photo">
-                        <img src="images/img2.png" alt="La Doi Pași Spafy — Panou" loading="lazy">
-                    </div>
-                </div>
-
-                <!-- Right: heading + schedule items -->
-                <div data-aos="fade-up" data-aos-duration="800">
-                    <h2 class="program-heading">
-                        Când ne <em>găsești?</em>
-                    </h2>
-                    <p class="program-subtitle">
-                        Ușa e deschisă aproape tot timpul. Treci pe la noi oricând ai nevoie.
-                    </p>
-
-                    <!-- Schedule items — like annotated notes, not a rigid table -->
-                    <div>
-                        <div class="schedule-item" data-aos="fade-up" data-aos-delay="150">
-                            <!-- Icon: clock with hour marks — not a calendar grid (too corporate).
-                                 A loose circle with tick marks and two hands suggests
-                                 "daily rhythm" and regular opening hours. -->
-                            <div class="schedule-icon">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="9" />
-                                    <path d="M12 6 L12 12 L16 14.5" />
-                                    <line x1="12" y1="3.5" x2="12" y2="4.5" />
-                                    <line x1="20.5" y1="12" x2="19.5" y2="12" />
-                                    <line x1="12" y1="20.5" x2="12" y2="19.5" />
-                                    <line x1="3.5" y1="12" x2="4.5" y2="12" />
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="schedule-day">Luni – Sâmbătă</div>
-                                <div class="schedule-detail">Zilele lucrătoare — te așteptăm cu rafturile pline</div>
-                                <span class="schedule-time">07:00 – 22:00</span>
-                            </div>
-                        </div>
-
-                        <div class="schedule-item" data-aos="fade-up" data-aos-delay="250">
-                            <!-- Icon: sun with rays — a small core with irregular-length
-                                 radiating lines. Represents the slower Sunday rhythm,
-                                 warmth, and rest. Not a perfect starburst. -->
-                            <div class="schedule-icon">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="4" />
-                                    <line x1="12" y1="2" x2="12" y2="5" />
-                                    <line x1="12" y1="19" x2="12" y2="22" />
-                                    <line x1="4" y1="12" x2="2" y2="12" />
-                                    <line x1="22" y1="12" x2="19" y2="12" />
-                                    <line x1="6.3" y1="6.3" x2="4.9" y2="4.9" />
-                                    <line x1="19.1" y1="19.1" x2="17.7" y2="17.7" />
-                                    <line x1="6.3" y1="17.7" x2="4.9" y2="19.1" />
-                                    <line x1="19.1" y1="4.9" x2="17.7" y2="6.3" />
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="schedule-day">Duminică</div>
-                                <div class="schedule-detail">Program scurt — dar tot aici suntem</div>
-                                <span class="schedule-time">07:00 – 19:00</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="program-note">
-                        Programul poate fi modificat în zilele de sărbătoare legală.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-
-    <section id="locatie" class="program-section" style="padding: 5rem 0 4rem;">
-        <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
-
-            <div class="program-grid">
-                <!-- Left: heading + address info -->
-                <div data-aos="fade-up" data-aos-duration="800">
-                    <h2 class="program-heading">
-                        Unde ne <em>găsești?</em>
-                    </h2>
-                    <p class="program-subtitle">
-                        Suntem în centrul comunei Crasna. Te asteptam sa treci pe la noi!
-                    </p>
-
-                    <div>
-                        <div class="schedule-item" data-aos="fade-up" data-aos-delay="150">
-                            <div class="schedule-icon">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M12 2 C8.13 2 5 5.13 5 9 C5 14.25 12 22 12 22 C12 22 19 14.25 19 9 C19 5.13 15.87 2 12 2 Z" />
-                                    <circle cx="12" cy="9" r="3" />
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="schedule-day">Adresă</div>
-                                <div class="schedule-detail">Comuna Crasna, Sat Carpinis, Strada Principala Nr. 26, Gorj</div>
-                            </div>
-                        </div>
-
-                        
-                    </div>
-                </div>
-
-                <!-- Right: map with organic blob shape -->
-                <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="900" style="display: flex; justify-content: center;">
-                    <div class="program-photo" style="aspect-ratio: 4/3.2; max-width: 100%; width: 100%; border-radius: 18px;">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d591.1937666215487!2d23.57845727562767!3d45.182899057202555!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474d9bd43396c177%3A0xda15c12afadc3556!2sLa%20Doi%20Pa%C8%99i%20Spafy!5e0!3m2!1sro!2sro!4v1771040194488!5m2!1sro!2sro" width="100%" height="100%" style="border:0; display:block; min-height: 320px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ═══════════ CONTACT & FOOTER — warm, organic, human ═══════════ -->
-    <!-- Deep warm gradient with wavy top edge, organic icons, flowing layout -->
-    <footer id="contact" class="site-footer text-white">
-        <div style="max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 1rem;">
-
-            <div class="footer-grid">
-                <!-- Col 1: Brand story -->
-                <div data-aos="fade-up">
-                    <div class="footer-brand">
-                        <span style="color:#F39200">La</span> <span style="color:#8AC33E">Doi Pași</span> <span style="color:#F39200">Spafy</span>
-                    </div>
-                    <p class="footer-brand-desc">
-                                    Aproape de tine, zi de zi.
-            Produse proaspete, oameni implicați și un magazin în care revii cu încredere.
-                    </p>
-
-                    <!-- Social — organic blob button -->
-                    <a href="https://www.facebook.com/profile.php?id=61573860356892" target="_blank" rel="noopener" class="social-btn" style="margin-top: 1.5rem;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        Ne găsești pe Facebook
-                    </a>
-                </div>
-
-                <!-- Col 2: Contact — with organic icon blobs -->
-                <div data-aos="fade-up" data-aos-delay="100">
-                    <h4 class="footer-heading">Contact</h4>
-
-                    <div class="footer-contact-item">
-                        <div class="footer-contact-icon">📧</div>
-                        <div>
-                            <div class="footer-contact-label">Email</div>
-                            <a href="mailto:contact@spafy.ro" class="footer-link">contact@spafy.ro</a>
-                        </div>
-                    </div>
-
-                    <div class="footer-contact-item">
-                        <div class="footer-contact-icon">📞</div>
-                        <div>
-                            <div class="footer-contact-label">Telefon</div>
-                            <a href="tel:+40760043091" class="footer-link">+40 760 043 091</a>
-                        </div>
-                    </div>
-
-                    <div class="footer-contact-item">
-                        <div class="footer-contact-icon">💬</div>
-                        <div>
-                            <div class="footer-contact-label">WhatsApp</div>
-                            <a href="https://wa.me/40760043091" target="_blank" rel="noopener" class="footer-link">+40 760 043 091</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Col 3: Quick links — clean with dashed separators -->
-                <div data-aos="fade-up" data-aos-delay="200">
-                    <h4 class="footer-heading">Explorează</h4>
-                    <nav>
-                        <a href="#acasa" class="footer-quick-link">Acasă</a>
-                        <a href="despre.html" class="footer-quick-link">Despre Companie</a>
-                        <a href="#raioane" class="footer-quick-link">Raioane</a>
-                        <a href="#program" class="footer-quick-link">Program</a>
-                    </nav>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Bottom bar — minimal, quiet -->
-        <div style="max-width: 1100px; margin: 0 auto; padding: 0 1.5rem;">
-            <div class="footer-bottom">
-                <p>&copy; 2026 La Doi Pași Spafy. Toate drepturile rezervate.</p>
-                <a href="https://www.anpc.ro" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;"><img src="images/anpc.png" style="height:45px;border-radius:6px;object-fit:contain;" alt="ANPC Logo"></a>
-              
-            </div>
-            
-        </div>
-    </footer>
-
-  
-    <!-- ═══════════ SCROLL TO TOP ═══════════ -->
-    <button class="scroll-top" id="scrollTop" aria-label="Înapoi sus">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-    </button>
-
-
-    <!-- ═══════════ SCRIPTS ═══════════ -->
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script>
-        // ── AOS Init ──
-        AOS.init({
-            duration: 800,
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 60,
-        });
-
         // ── Navbar scroll effect ──
         const navbar = document.getElementById('navbar');
-        const scrollTopBtn = document.getElementById('scrollTop');
-
         function onScroll() {
-            const y = window.scrollY;
-            if (y > 80) {
+            if (window.scrollY > 80) {
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
-            }
-            if (y > 500) {
-                scrollTopBtn.classList.add('visible');
-            } else {
-                scrollTopBtn.classList.remove('visible');
             }
         }
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
-        scrollTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
         // ── Hamburger Menu ──
         const hamburger = document.getElementById('hamburger');
         const mobileMenu = document.getElementById('mobileMenu');
-
         hamburger.addEventListener('click', () => {
             hamburger.classList.toggle('active');
             mobileMenu.classList.toggle('open');
             document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
         });
-
         document.querySelectorAll('.mobile-link').forEach(link => {
             link.addEventListener('click', () => {
                 hamburger.classList.remove('active');
@@ -1533,174 +603,6 @@
                 document.body.style.overflow = '';
             });
         });
-
-        // ── Image fallback with inline SVG placeholder ──
-        document.querySelectorAll('img').forEach(img => {
-            img.addEventListener('error', function() {
-                const w = this.parentElement.offsetWidth || 400;
-                const h = this.parentElement.offsetHeight || 300;
-                const label = this.alt || 'Image';
-                this.src = `data:image/svg+xml,${encodeURIComponent(
-                    '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '">' +
-                    '<rect fill="#e8f5e3" width="' + w + '" height="' + h + '"/>' +
-                    '<rect fill="#48B02C" opacity="0.12" x="0" y="0" width="' + w + '" height="' + h + '" rx="8"/>' +
-                    '<text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" font-family="Times New Roman,serif" font-size="18" fill="#48B02C" font-weight="bold">📷</text>' +
-                    '<text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-family="Times New Roman,serif" font-size="14" fill="#63422B">' + label + '</text>' +
-                    '</svg>'
-                )}`;
-                this.style.objectFit = 'cover';
-            });
-        });
-
-        // ── Image Expand — in-place zoom for Raioane Populare ──
-        // Philosophy: the image "lifts" from its position and floats to center.
-        // No modal, no lightbox plugin. Just geometry + transitions.
-        (function() {
-            let backdrop = null;
-            let ghost = null;
-            let hint = null;
-            let sourceCard = null;
-            let sourceRect = null;
-            let isOpen = false;
-            let isAnimating = false;
-
-            // Create backdrop + hint once, reuse them
-            function ensureDOM() {
-                if (!backdrop) {
-                    backdrop = document.createElement('div');
-                    backdrop.className = 'img-expand-backdrop';
-                    document.body.appendChild(backdrop);
-                    backdrop.addEventListener('click', close);
-                }
-                if (!hint) {
-                    hint = document.createElement('div');
-                    hint.className = 'img-expand-hint';
-                    hint.textContent = 'apasă oriunde pentru a închide';
-                    document.body.appendChild(hint);
-                }
-            }
-
-            function open(card, img) {
-                if (isAnimating || isOpen) return;
-                isAnimating = true;
-                ensureDOM();
-
-                sourceCard = card;
-                const imgEl = img;
-                sourceRect = imgEl.getBoundingClientRect();
-
-                // Clone the image as a fixed-position "ghost"
-                ghost = document.createElement('img');
-                ghost.src = imgEl.src;
-                ghost.alt = imgEl.alt;
-                ghost.className = 'img-expand-ghost';
-                ghost.draggable = false;
-
-                // Start at exactly the source position
-                ghost.style.top = sourceRect.top + 'px';
-                ghost.style.left = sourceRect.left + 'px';
-                ghost.style.width = sourceRect.width + 'px';
-                ghost.style.height = sourceRect.height + 'px';
-                document.body.appendChild(ghost);
-
-                // Hide original so it looks like it "left"
-                sourceCard.classList.add('is-expanding');
-
-                // Calculate target: centered, max 88vw / 82vh, keep aspect ratio
-                const natW = imgEl.naturalWidth || sourceRect.width;
-                const natH = imgEl.naturalHeight || sourceRect.height;
-                const ratio = natW / natH;
-                const maxW = window.innerWidth * 0.88;
-                const maxH = window.innerHeight * 0.82;
-                let targetW, targetH;
-
-                if (maxW / maxH > ratio) {
-                    targetH = Math.min(maxH, natH);
-                    targetW = targetH * ratio;
-                } else {
-                    targetW = Math.min(maxW, natW);
-                    targetH = targetW / ratio;
-                }
-
-                const targetTop = (window.innerHeight - targetH) / 2;
-                const targetLeft = (window.innerWidth - targetW) / 2;
-
-                // Trigger reflow, then animate
-                ghost.getBoundingClientRect();
-
-                // Activate backdrop
-                backdrop.classList.add('active');
-
-                // Animate ghost to center
-                requestAnimationFrame(() => {
-                    ghost.style.top = targetTop + 'px';
-                    ghost.style.left = targetLeft + 'px';
-                    ghost.style.width = targetW + 'px';
-                    ghost.style.height = targetH + 'px';
-                    ghost.classList.add('expanded');
-                    hint.classList.add('visible');
-                });
-
-                ghost.addEventListener('click', close);
-
-                // Lock scroll
-                document.body.style.overflow = 'hidden';
-
-                // Done animating after transition
-                ghost.addEventListener('transitionend', function handler() {
-                    ghost.removeEventListener('transitionend', handler);
-                    isAnimating = false;
-                    isOpen = true;
-                });
-            }
-
-            function close() {
-                if (isAnimating || !isOpen) return;
-                isAnimating = true;
-
-                // Re-read source position (may have scrolled)
-                const imgEl = sourceCard.querySelector('.img-wrapper img');
-                const sr = imgEl.getBoundingClientRect();
-
-                // Animate ghost back to source position
-                ghost.classList.remove('expanded');
-                ghost.style.top = sr.top + 'px';
-                ghost.style.left = sr.left + 'px';
-                ghost.style.width = sr.width + 'px';
-                ghost.style.height = sr.height + 'px';
-
-                // Fade backdrop
-                backdrop.classList.remove('active');
-                hint.classList.remove('visible');
-
-                ghost.addEventListener('transitionend', function handler() {
-                    ghost.removeEventListener('transitionend', handler);
-                    // Show original again
-                    sourceCard.classList.remove('is-expanding');
-                    // Clean up ghost
-                    ghost.remove();
-                    ghost = null;
-                    document.body.style.overflow = '';
-                    isAnimating = false;
-                    isOpen = false;
-                });
-            }
-
-            // Close on Escape key
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && isOpen) close();
-            });
-
-            // Attach to all product-card images inside #raioane
-            document.querySelectorAll('#raioane .product-card .img-wrapper').forEach(wrapper => {
-                wrapper.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    const card = this.closest('.product-card');
-                    const img = this.querySelector('img');
-                    if (card && img) open(card, img);
-                });
-            });
-        })();
     </script>
 </body>
 </html>
