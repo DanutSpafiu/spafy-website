@@ -123,16 +123,25 @@
             height: auto;
         }
 
-        /* ── Logo blend + fade-in ── */
-        .logo-img {
-            mix-blend-mode: multiply;
-            opacity: 0;
-            animation: logoFadeIn 1s ease-in forwards;
+        /* ── Navbar logo ── */
+        .logo-text {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 10;
+            text-decoration: none;
+            line-height: 0;
         }
-        @keyframes logoFadeIn {
-            from { opacity: 0; }
-            to   { opacity: 1; }
+        .logo-text img {
+            height: 60px;
+            width: auto;
+            display: block;
+            background: transparent;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+            transition: filter 0.3s ease;
         }
+        @media (min-width: 640px) { .logo-text img { height: 95px; } }
+        .navbar.scrolled .logo-text img { filter: none; }
 
         /* ── Navbar ── */
         .navbar {
@@ -237,8 +246,15 @@
             font-weight: 700;
             color: #fff;
             text-shadow: 0 2px 30px rgba(0,0,0,0.4);
-            line-height: 1.15;
+            line-height: 1;
             letter-spacing: 0.04em;
+        }
+        .hero-title .hero-logo + span {
+            display: block;
+            margin-top: 0.25rem;
+            font-size: 0.42em;
+            line-height: 1;
+            letter-spacing: 0.1em;
         }
         .hero-subtitle {
             font-family: 'Roboto Slab', serif;
@@ -247,6 +263,10 @@
             margin-top: 1rem;
             font-weight: 300;
             letter-spacing: 0.08em;
+        }
+        .hero-content > .hero-subtitle:first-child {
+            margin-top: 0;
+            margin-bottom: 0.3rem;
         }
         .hero-badge {
             display: inline-block;
@@ -1043,7 +1063,7 @@
         .scroll-top:hover { background: #3a9023; transform: translateY(-3px); }
 
         /* ── Image fallback ── */
-        img { background-color: #e5e7eb; }
+        img:not(.logo-text img):not(.hero-logo img) { background-color: #e5e7eb; }
 
         /* ── AOS overflow containment ── */
         /* Prevent AOS fade-left/fade-right from causing horizontal overflow.
@@ -1082,8 +1102,8 @@
 
     <!-- ═══════════ NAVBAR ═══════════ -->
     <nav class="navbar fixed top-0 left-0 w-full z-50 px-4 sm:px-8 py-4 flex items-center justify-between" id="navbar">
-        <a href="ladoipasi.html" class="logo-text flex items-center gap-2 text-xl sm:text-2xl font-bold text-white tracking-wider z-10 transition-colors duration-300" style="text-decoration:none;">
-            <span style="color:#F39200">La </span><span style="color:#8AC33E;">Doi Pași</span><span style="color:#F39200;">Spafy</span>
+        <a href="ladoipasi.html" class="logo-text" aria-label="laDoiPași Spafy">
+            <img src="images/ladoipasispafy_logo-removebg-preview.png" alt="laDoiPași Spafy" loading="eager">
         </a>
 
         <!-- Desktop Links -->
@@ -1116,8 +1136,8 @@
         <div class="hero-bg" role="img" aria-label="Imagine supermarket La Doi Pași Spafy"></div>
         <div class="hero-content">
             <p class="hero-subtitle" data-aos="fade-down" data-aos-delay="100">Bine ați venit la</p>
-            <h1 class="hero-title" data-aos="zoom-in" data-aos-delay="300"> <span style="color:#F39200">La</span> <span style="color:#8AC33E;"> Doi Pași </span> <br><span class="text-primary" style="color: #F39200;">Spafy</span></h1>
-            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="500" style="margin-top:0.5rem;">Mai mult decât un supermarket — un loc aproape de tine, unde găsești zilnic produse proaspete, atent alese pentru tine și familia ta.
+            <h1 class="hero-title" data-aos="zoom-in" data-aos-delay="300"><span class="hero-logo" style="display:block; line-height:0;"><img src="images/ladoipasispafy_logo-removebg-preview.png" alt="La Doi Pași Spafy" style="width:min(72vw, 460px); height:auto; display:inline-block; filter:drop-shadow(0 4px 16px rgba(0,0,0,0.45));"></span><span class="text-primary" style="color: #F39200;"></span></h1>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="500" style="margin-top:0.3rem;">Mai mult decât un supermarket — un loc aproape de tine, unde găsești zilnic produse proaspete, atent alese pentru tine și familia ta.
             De la carne proaspătă și legume de sezon, până la produse de bază și specialități, totul este gândit să-ți ofere calitate, rapid și fără compromisuri.
             Suntem aici, în Crasna, pentru tine. Zi de zi.
             Descoperă diferența.</p>
